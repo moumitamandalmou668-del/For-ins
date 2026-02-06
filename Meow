@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pick Me Animation</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        transition: opacity 0.8s ease-in-out;
+        opacity: 1;
+    }
+
+    #cat {
+        width: 300px;
+        border-radius: 12px;
+        margin-bottom: 22px;
+    }
+
+    .flash {
+        color: white;
+        font-size: 30px;
+        font-weight: bold;
+        animation: flash 1s infinite;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    @keyframes flash {
+        0% {opacity: 1;}
+        50% {opacity: 0;}
+        100% {opacity: 1;}
+    }
+
+    .btn-container {
+        display: flex;
+        gap: 25px;
+    }
+
+    button {
+        padding: 14px 28px;
+        background: hotpink;
+        border: none;
+        border-radius: 10px;
+        font-size: 20px;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        background: #ff4fa8;
+    }
+
+    #loveScreen {
+        display: none;
+        color: white;
+        font-size: 45px;
+        font-weight: bold;
+        text-shadow: 2px 2px 5px black;
+        animation: pop 0.5s ease-out;
+        text-align: center;
+    }
+
+    @keyframes pop {
+        0% {transform: scale(0.5); opacity: 0;}
+        100% {transform: scale(1); opacity: 1;}
+    }
+</style>
+</head>
+
+<body>
+
+<div id="mainScreen">
+    <!-- Embedded Base64 image -->
+    <img id="cat" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABQEAAAMACAIAAABPjdZlAAACNklEQVR4nO3SMQEAAAgDIN8/9K3hHBQgkHdbWusAAICAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAQIECBAgQIAAAPgBDcRPn+PjhwAAAABJRU5ErkJggg==" alt="cat">
+
+    <div class="flash">pick me. choose me. love me.</div>
+
+    <div class="btn-container">
+        <button onclick="startTransition()">YES</button>
+        <button onclick="startTransition()">YES MAYBE</button>
+    </div>
+</div>
+
+<div id="loveScreen">i love you ins</div>
+
+<script>
+function startTransition() {
+    document.body.style.opacity = "0";  // fade out
+
+    setTimeout(() => {
+        showLove(); // change content while invisible
+        document.body.style.opacity = "1";  // fade in
+    }, 800); // matches CSS transition time
+}
+
+function showLove() {
+    document.body.style.background = "none";
+    document.body.style.backgroundColor = "black";
+
+    // Replace screen with love message
+    document.body.innerHTML = "<div id='loveScreen'>i love you ins</div>";
+
+    // heart background
+    document.body.style.backgroundImage = "url('https://i.imgur.com/5KXgQeT.png')";
+    document.body.style.backgroundRepeat = "repeat";
+    document.body.style.backgroundSize = "80px";
+}
+</script>
+
+</body>
+</html>
